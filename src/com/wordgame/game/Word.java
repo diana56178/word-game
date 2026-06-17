@@ -1,3 +1,5 @@
+package com.wordgame.game;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;

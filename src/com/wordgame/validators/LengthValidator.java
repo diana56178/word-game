@@ -1,4 +1,4 @@
-package Validators;
+package com.wordgame.validators;
 
 public class LengthValidator extends WordValidator implements ValidatesWord
 {

@@ -1,5 +1,10 @@
+package com.wordgame.ui;
+
+import com.wordgame.game.Game;
+
 import javax.swing.*;
 import java.awt.*;
+
 public class WordGameGUI extends JFrame {
     private Game game;
     private JTextField wordsInputField;

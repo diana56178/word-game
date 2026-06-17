@@ -1,4 +1,4 @@
-package Validators;
+package com.wordgame.validators;
 
 public interface ValidatesWord {
     void setWord(String word);

@@ -1,6 +1,8 @@
-import Validators.InputValidator;
-import Validators.LengthValidator;
-import Validators.ValidatesWord;
+package com.wordgame.game;
+
+import com.wordgame.validators.InputValidator;
+import com.wordgame.validators.LengthValidator;
+import com.wordgame.validators.ValidatesWord;
 
 import java.util.Objects;
 

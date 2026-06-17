@@ -1,4 +1,4 @@
-package Validators;
+package com.wordgame.validators;
 
 public class InputValidator extends WordValidator implements ValidatesWord {
     public InputValidator(String enteredWord) {
