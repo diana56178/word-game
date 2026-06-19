@@ -1,6 +1,6 @@
 package com.wordgame.validators;
 
-public class InputValidator extends WordValidator implements ValidatesWord {
+public class InputValidator extends WordValidator {
     public InputValidator(String enteredWord) {
         this.setWord(enteredWord);
     }

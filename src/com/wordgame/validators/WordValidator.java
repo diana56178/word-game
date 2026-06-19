@@ -1,9 +1,9 @@
 package com.wordgame.validators;
 
 abstract public class WordValidator implements ValidatesWord {
-    public String word;
-    public String error;
-    public boolean isValid;
+    protected String word;
+    protected String error;
+    protected boolean isValid;
 
     @Override
     public String getWord() {

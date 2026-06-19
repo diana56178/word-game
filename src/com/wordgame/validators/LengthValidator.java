@@ -1,7 +1,6 @@
 package com.wordgame.validators;
 
-public class LengthValidator extends WordValidator implements ValidatesWord
-{
+public class LengthValidator extends WordValidator {
     private int maxWordLength;
     public LengthValidator(String word, int maxWordLength)
     {
@@ -11,7 +10,7 @@ public class LengthValidator extends WordValidator implements ValidatesWord
 
     @Override
     public void setError() {
-        this.error = "Первое слово не должно быть длиннее " + this.getMaxWordLength() +  " символов!";
+        this.error = "Слово не должно быть длиннее " + this.getMaxWordLength() +  " символов!";
     }
 
 
