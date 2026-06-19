@@ -1,20 +1,19 @@
 package com.wordgame.ui;
 
-import com.wordgame.game.Game;
+import com.wordgame.game.GameService;
 import com.wordgame.game.GameResult;
 
 import javax.swing.*;
-import java.awt.*;
 
 public class WordGameGUI extends JFrame {
-    private Game game;
+    private GameService gameService;
     private JTextField wordsInputField;
     private JButton playButton;
     private JTextArea outputArea;
     private JLabel scoreLabel;
 
     public WordGameGUI() {
-        this.game = new Game();
+        this.gameService = new GameService();
         initializeGUI();
     }
 
@@ -112,7 +111,7 @@ public class WordGameGUI extends JFrame {
 
         outputArea.setText("");
 
-        GameResult gameResult = game.play(wordsInput);
+        GameResult gameResult = gameService.play(wordsInput);
 
         outputArea.append(gameResult.getFormattedMessage());
         updateScoreDisplay(gameResult.getScore());

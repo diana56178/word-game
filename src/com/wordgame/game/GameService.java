@@ -7,7 +7,7 @@ import com.wordgame.validators.ValidatesWord;
 import java.util.Map;
 import java.util.Objects;
 
-public class Game {
+public class GameService {
     public static final int MAX_LETTER_LENGTH = 18;
     public static final int MIN_WORD_COUNT = 2;
 
@@ -41,7 +41,7 @@ public class Game {
         }
 
         for (String word : words) {
-            runValidation(new LengthValidator(word, Game.MAX_LETTER_LENGTH));
+            runValidation(new LengthValidator(word, GameService.MAX_LETTER_LENGTH));
         }
 
         String mainWord = words[0];
