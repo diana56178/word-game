@@ -6,7 +6,8 @@ import java.util.Set;
 
 public class Word {
     private String word;
-    Word(String word) {
+
+    public Word(String word) {
         this.setWord(word);
     }
 
@@ -18,8 +19,9 @@ public class Word {
         return word;
     }
 
-    public Map<Character, Integer> parseWord() {
+    public Map<Character, Integer> getLetterCounts() {
         Map<Character, Integer> letterCounts = new HashMap<>();
+
         for (int i = 0; i < this.getWord().length(); i++) {
             char currentChar = this.getWord().charAt(i);
             letterCounts.put(currentChar, letterCounts.getOrDefault(currentChar, 0) + 1);
@@ -28,24 +30,21 @@ public class Word {
         return letterCounts;
     }
 
-    public boolean isRelatedWord(Map<Character, Integer> initialDict, Map<Character, Integer> testDict) {
-        boolean isValid = true;
-        Set<Character> keysFirst = initialDict.keySet();
-        Set<Character> keysTest = testDict.keySet();
+    public boolean canBuildFrom(Word sourceWord) {
+        Map<Character, Integer> sourceLetterCounts = sourceWord.getLetterCounts();
+        Map<Character, Integer> currentLetterCounts = this.getLetterCounts();
 
-        for (Character letter : keysTest) {
-            if (!keysFirst.contains(letter)) {
-                isValid = false;
-                break;
+        for (Character letter : currentLetterCounts.keySet()) {
+            if (!sourceLetterCounts.containsKey(letter)) {
+                return false;
             }
 
-            if (initialDict.get(letter) < testDict.get(letter)) {
-                isValid = false;
-                break;
+            if (sourceLetterCounts.get(letter) < currentLetterCounts.get(letter)) {
+                return false;
             }
         }
 
-        return isValid;
+        return true;
     }
 
 }

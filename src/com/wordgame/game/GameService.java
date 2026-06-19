@@ -4,7 +4,6 @@ import com.wordgame.validators.InputValidator;
 import com.wordgame.validators.LengthValidator;
 import com.wordgame.validators.ValidatesWord;
 
-import java.util.Map;
 import java.util.Objects;
 
 public class GameService {
@@ -46,7 +45,6 @@ public class GameService {
 
         String mainWord = words[0];
         Word mainWordObject = new Word(mainWord);
-        Map<Character, Integer> mainWordLetters = mainWordObject.parseWord();
 
         for (String word : words) {
             if (Objects.equals(word, mainWord)) {
@@ -54,9 +52,8 @@ public class GameService {
             }
 
             Word comparableWordObject = new Word(word);
-            Map<Character, Integer> comparableWordLetters = comparableWordObject.parseWord();
 
-            if (mainWordObject.isRelatedWord(mainWordLetters, comparableWordLetters)) {
+            if (comparableWordObject.canBuildFrom(mainWordObject)) {
                 result.increaseScore();
                 result.addValidWord(word);
                 result.addMessage("Правильное слово: " + word);
