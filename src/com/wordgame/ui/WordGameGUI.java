@@ -1,6 +1,7 @@
 package com.wordgame.ui;
 
 import com.wordgame.game.Game;
+import com.wordgame.game.GameResult;
 
 import javax.swing.*;
 import java.awt.*;
@@ -110,20 +111,15 @@ public class WordGameGUI extends JFrame {
         }
 
         outputArea.setText("");
-        game.setScore(0);
-        updateScoreDisplay();
 
-        try {
-            String gameResult = game.play(wordsInput);
-            outputArea.append(gameResult);
-            updateScoreDisplay();
-        } catch (Exception ex) {
-            showMessage("Ошибка: " + ex.getMessage());
-        }
+        GameResult gameResult = game.play(wordsInput);
+
+        outputArea.append(gameResult.getFormattedMessage());
+        updateScoreDisplay(gameResult.getScore());
     }
 
-    private void updateScoreDisplay() {
-        scoreLabel.setText("Счёт: " + game.getScore());
+    private void updateScoreDisplay(int score) {
+        scoreLabel.setText("Счёт: " + score);
     }
 
     private void showMessage(String message) {

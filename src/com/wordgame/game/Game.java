@@ -4,81 +4,68 @@ import com.wordgame.validators.InputValidator;
 import com.wordgame.validators.LengthValidator;
 import com.wordgame.validators.ValidatesWord;
 
+import java.util.Map;
 import java.util.Objects;
 
 public class Game {
     public static final int MAX_LETTER_LENGTH = 18;
     public static final int MIN_WORD_COUNT = 2;
 
-    private int score;
-    private String wordsInput;
-    private StringBuilder result;
+    public GameResult play(String wordsInput) {
+        GameResult result = new GameResult();
 
-    public void setWordsInput(String wordsInput) {
-        this.wordsInput = wordsInput;
-    }
-
-    public String getWordsInput() {
-        return this.wordsInput;
-    }
-
-    public void setScore(int score) {
-        this.score = score;
-    }
-
-    public int getScore() {
-        return this.score;
-    }
-
-    public String play(String wordsInput) {
-        this.setWordsInput(wordsInput);
-        this.result = new StringBuilder();
-        addOutputMessage("Вы ввели: " + wordsInput);
+        result.addMessage("Вы ввели: " + wordsInput);
 
         try {
-            this.runGameLogic();
+            runGameLogic(wordsInput, result);
+
+            result.addMessage("Игра закончилась");
+            result.addMessage("Ваш выигрыш составил " + result.getScore());
         } catch (Exception e) {
-            addOutputMessage(e.getMessage());
+            result.setSuccess(false);
+            result.addMessage("Ошибка: " + e.getMessage());
         }
 
-        addOutputMessage("Игра закончилась");
-        addOutputMessage("Ваш выигрыш составил " + this.getScore());
-
-        return result.toString();
+        return result;
     }
 
-    private void runGameLogic() throws Exception {
-        this.runValidation(new InputValidator(this.getWordsInput()));
+    private void runGameLogic(String wordsInput, GameResult result) throws Exception {
+        String normalizedInput = wordsInput.trim().toLowerCase();
 
-        String[] words = this.getWordsInput().split(" ");
+        runValidation(new InputValidator(normalizedInput));
+
+        String[] words = normalizedInput.split("\\s");
 
         if (words.length < MIN_WORD_COUNT) {
             throw new Exception("Необходимо минимум " + MIN_WORD_COUNT + " слова");
         }
 
         for (String word : words) {
-            this.runValidation(new LengthValidator(word, Game.MAX_LETTER_LENGTH));
+            runValidation(new LengthValidator(word, Game.MAX_LETTER_LENGTH));
         }
 
-        String mainWord;
-        Word mainWordObject;
-        mainWord = words[0];
-        mainWordObject = new Word(mainWord);
+        String mainWord = words[0];
+        Word mainWordObject = new Word(mainWord);
+        Map<Character, Integer> mainWordLetters = mainWordObject.parseWord();
 
         for (String word : words) {
-
             if (Objects.equals(word, mainWord)) {
                 continue;
             }
 
             Word comparableWordObject = new Word(word);
+            Map<Character, Integer> comparableWordLetters = comparableWordObject.parseWord();
 
-            if (mainWordObject.isRelatedWord(mainWordObject.parseWord(), comparableWordObject.parseWord())) {
-                this.setScore(this.getScore() + 1);
+            if (mainWordObject.isRelatedWord(mainWordLetters, comparableWordLetters)) {
+                result.increaseScore();
+                result.addValidWord(word);
+                result.addMessage("Правильное слово: " + word);
             } else {
-                addOutputMessage("Неправильное слово: " + word);  // Exception
+                result.addInvalidWord(word);
+                result.addMessage("Неправильное слово: " + word);
             }
         }
+
     }
 
     private void runValidation(ValidatesWord validator) throws Exception {
@@ -87,11 +74,5 @@ public class Game {
         if (!validator.getIsValid()) {
             throw new Exception(validator.getError());
         }
-    }
-    
-    private void addOutputMessage(String message)
-    {
-        result.append(message).append("\n");
-        System.out.println(message);
     }
 }
